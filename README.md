@@ -259,6 +259,7 @@
 - [Sum of LDS](https://codeforces.com/contest/2128/problem/D)
 - [Ultimate Value](https://codeforces.com/contest/2140/problem/C)
 - [Annoying Game](https://codeforces.com/contest/2158/problem/C)
+- [Inversion Graph](https://codeforces.com/contest/1638/problem/C)
 
 </details>
 
