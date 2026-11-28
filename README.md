@@ -274,6 +274,7 @@
 - [Primal Fear](https://vjudge.net/problem/spoj-vectar8)
 - [Ugly Numbers](https://vjudge.net/problem/uva-136)
 - [Chipmunk Theo and Equality](https://codeforces.com/contest/2231/problem/C)
+- [Unique Activities](https://codeforces.com/gym/103081/problem/K)
 </details>
 
 
