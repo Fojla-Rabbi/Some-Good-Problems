@@ -80,6 +80,7 @@
 - [How Many bases?](https://vjudge.net/problem/uva-12216)
 - [Elections in Saransk (easy version)](https://codeforces.com/contest/2236/problem/F1)
 - [Row GCD](https://codeforces.com/contest/1459/problem/C)
+- [Two Divisors](https://codeforces.com/contest/1366/problem/D)
 
 </details>
 
