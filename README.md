@@ -243,6 +243,7 @@
     while taking left close to the middle.
     
   </details>
+ - [Balanced Bitstring](https://codeforces.com/contest/1404/problem/A)
 
 
 </details>
