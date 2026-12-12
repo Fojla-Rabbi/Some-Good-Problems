@@ -119,6 +119,25 @@
 - [Two Sets II](https://cses.fi/problemset/task/1093)
 - [Slimes](https://atcoder.jp/contests/dp/tasks/dp_n)
 - [Array Walk](https://codeforces.com/contest/1389/problem/B)
+  <details>
+  <summary>📝 Note</summary>
+
+  **Why do we need `total_left_move` as a DP state, while `total_move` is not necessary?**
+
+  The reason is that `total_left_move` affects future possibilities, whereas `total_move` does not.
+
+  Consider a situation where `z = 2` and `k = 5`. Suppose we reach index `i = 3` with `prev_move = 1` through two different paths.
+
+  - **Path A:** We have used 0 left moves so far, so we can still use up to 2 left moves.
+  - **Path B:** We have already used 2 left moves, so we cannot move left anymore.
+
+  Although both paths reach the same index with the same `prev_move`, their future possibilities are different. If we only use `dp[i][prev_move]`, we treat these two situations as identical. This can lead to an incorrect answer because the result calculated for Path B might be reused for Path A, even though Path A has more opportunities to move left.
+
+  Therefore, `total_left_move` must be part of the DP state because it directly affects which moves are available in the future.
+
+  On the other hand, `total_move` does not need to be part of the DP state. It simply increases by one after every move, regardless of whether we move left or right. We only need it to check whether we have exceeded the maximum allowed number of moves `k`.
+
+  </details>
 ## Dynamic Programming
 
 <details>
