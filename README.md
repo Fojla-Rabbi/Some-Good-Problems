@@ -153,39 +153,6 @@
   I mean: current `x` ≥ previous `x` and current `y` ≥ previous `y`.
 
   </details>
-## Dynamic Programming
-
-<details>
-<summary>Problems</summary>
-
-- [DP Sheet AtCoder](https://atcoder.jp/contests/dp/tasks)
-- [DP Sheet CSES](https://cses.fi/problemset/)
-- [Divisible Group Sums](https://vjudge.net/problem/lightoj-1125)
-- [Knapsack 2](https://atcoder.jp/contests/dp/tasks/dp_e)
-- [An Easy LCS](https://vjudge.net/problem/lightoj-1110)
-- [Coin Change (II)](https://vjudge.net/problem/lightoj-1232)
-- [Candies](https://atcoder.jp/contests/dp/tasks/dp_m)
-- [Increasing Subsequence](https://cses.fi/problemset/task/1145)
-- [Removal Game](https://cses.fi/problemset/task/1097)
-- [Two Sets II](https://cses.fi/problemset/task/1093)
-- [Slimes](https://atcoder.jp/contests/dp/tasks/dp_n)
-- [Array Walk](https://codeforces.com/contest/1389/problem/B)
-  <details>
-  <summary>Note</summary>
-  In my solution, why it is needed to use total_left_move as state where total_move doesn't?</b><br>
-  Why <b>total_left_move</b> changes the future?<br>Let's look at a concrete scenario where omitting total_left_move from the state breaks your logic. Assume $z = 2$ and $k = 5$. Imagine reaching index i = 3 with prev_move = 1 (meaning you just arrived here by moving right) via two different paths:<br><b>Path A</b>: You reached index 3 having used 0 left moves so far.From this point on, you are still allowed to make up to 2 left moves. This opens up options to cycle back and forth on high-value elements nearby.<br><b>Path B:</b> You reached index 3 having already used 2 left moves so far.From this point on, you are allowed to make 0 left moves. You can only move right.<br>If your DP table only checks dp[i][prev_move], it treats Path A and Path B as completely identical.If Path B reaches index 3 first in your recursion, it calculates the maximum score possible (which is heavily restricted because it cannot move left anymore) and stores it in dp[3[1]. Later, when Path A reaches index 3, your code sees that dp[3][1] is already calculated, skips the recursion, and blindly returns that heavily restricted score—completely wiping out its ability to use its 2 available left moves.<br><br> On the other hand, the <b>total_move</b> part is very straightforward. It is increasing each time whether moving to left or right and it is needed only for cheaking whether total moves exceeding k or not.
-  </details>
-- [Unexpected Precipitation](https://codeforces.com/contest/2292/problem/D)
-- [Division Path](https://codeforces.com/contest/2295/problem/E)
-   <details>
-  <summary>Note</summary>
-   How can we get a sequence where ```math x_i >= x_j and y_i >= y_j ```??
-     ```math
-    x_1+x_2+\cdots+x_k=n
-    ```
-  </details>
-
-</details>
 
 
 ## Number Theory
@@ -212,7 +179,6 @@
 
 </details>
 
-
 ## Combinatorics
 
 <details>
@@ -221,7 +187,6 @@
 - [Tiles](https://codeforces.com/contest/1178/problem/C)
 
 </details>
-
 
 ## Modulo and Binary Exponentiation
 
@@ -241,10 +206,9 @@
 - [Nearest Opposite Parity](https://codeforces.com/contest/1272/problem/E)
 - [Trapped in the Witch's Labyrinth](https://codeforces.com/contest/2034/problem/C)
 - [Drunken Maze](https://codeforces.com/contest/2041/problem/D)
-- [ Village Guilds](https://codeforces.com/contest/2238/problem/C)
+- [Village Guilds](https://codeforces.com/contest/2238/problem/C)
 
 </details>
-
 
 ## Segment Tree
 
@@ -257,7 +221,6 @@
 
 </details>
 
-
 ## Offline Queries
 
 <details>
@@ -266,7 +229,6 @@
 - [Yaroslav and Divisors](https://codeforces.com/contest/301/problem/D)
 
 </details>
-
 
 ## Bitmask
 
@@ -284,7 +246,6 @@
 
 </details>
 
-
 ## Binary Search
 
 <details>
@@ -296,7 +257,6 @@
 - [Ropes](https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/B)
 
 </details>
-
 
 ## Two Pointers
 
@@ -310,7 +270,6 @@
 
 </details>
 
-
 ## Difference Array
 
 <details>
@@ -322,18 +281,15 @@
 
 </details>
 
-
 ## Just Fix It
 
 <details>
 <summary>Problems</summary>
 
 - [Sum of Two Values](https://codeforces.com/problemset/gymProblem/102961/G)
-- [ Subarray Divisibility](https://codeforces.com/problemset/gymProblem/102961/ZC)
+- [Subarray Divisibility](https://codeforces.com/problemset/gymProblem/102961/ZC)
 
 </details>
-
-
 
 ## Regular Bracket Sequence
 
@@ -344,39 +300,36 @@
 
 </details>
 
-
 ## Random
 
 <details>
 <summary>Problems</summary>
 
 - [Catching the Krug](https://codeforces.com/contest/2152/problem/B)
-- [ Friends and the Restaurant](https://codeforces.com/contest/1729/problem/D)
+- [Friends and the Restaurant](https://codeforces.com/contest/1729/problem/D)
 - [Stone Age Problem](https://codeforces.com/contest/1679/problem/B)
 - [Jumping Through Segments](https://codeforces.com/contest/1907/problem/D)
 - [Production of Snowmen](https://codeforces.com/contest/2182/problem/C)
-- [Racing](https://codeforces.com/contest/2110/problem/C))
+- [Racing](https://codeforces.com/contest/2110/problem/C)
 - [Flower Boy](https://codeforces.com/contest/2106/problem/D)
 - [Stepan and Permutation](https://codeforces.com/contest/2244/problem/C)
 - [Lock and Unlock](https://codeforces.com/contest/2278/problem/D)
   <details>
-  <summary>Note</summary>
-  Where I struggled was I thought taking the global smallest group would be optimal. 
-    But that is actually wrong.
-    
-    **Locking the left side or right side is only allowed.**
-    Because of that, the right side tends to decrease to some value
-    and left side tends to increase to some value, so ultimately both sides tend to **meet in the middle.**
-    But locking somewhere in the middle will take the right side **far away** when increasing 
-    while taking left close to the middle.
-    
-  </details>
- - [Balanced Bitstring](https://codeforces.com/contest/1404/problem/A)
+  <summary>📝 Note</summary>
 
+  Where I struggled was I thought taking the global smallest group would be optimal.
+  But that is actually wrong.
+
+  **Locking the left side or right side is only allowed.**
+  Because of that, the right side tends to decrease to some value
+  and left side tends to increase to some value, so ultimately both sides tend to **meet in the middle.**
+  But locking somewhere in the middle will take the right side **far away** when increasing
+  while taking left close to the middle.
+
+  </details>
+- [Balanced Bitstring](https://codeforces.com/contest/1404/problem/A)
 
 </details>
-
-
 
 ## Super Implementation Technique
 
@@ -405,6 +358,7 @@
 - [Ugly Numbers](https://vjudge.net/problem/uva-136)
 - [Chipmunk Theo and Equality](https://codeforces.com/contest/2231/problem/C)
 - [Unique Activities](https://codeforces.com/gym/103081/problem/K)
+
 </details>
 
 
