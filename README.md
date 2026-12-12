@@ -41,24 +41,84 @@
   <details>
   <summary>📝 Note</summary>
 
-  Write your note about the concept of this problem here.
+  **Key idea:** In normal knapsack, $dp[w]$ stores the *maximum value* for weight $w$. Here $W$ can be as large as $10^9$, so that table is impossible. But the values are small ($v_i \le 10^3$), so we **swap the roles**.
+
+  **State:**
+
+  $$dp[v] = \text{minimum weight needed to get a total value of exactly } v$$
+
+  **Base case:** $dp[0] = 0$ and every other $dp[v] = \infty$.
+
+  **Transition** (for each item $i$, loop $v$ from high to low):
+
+  $$dp[v] = \min\bigl(dp[v],\ dp[v - v_i] + w_i\bigr)$$
+
+  **Answer:** the largest $v$ such that $dp[v] \le W$.
+
+  ```cpp
+  for (int i = 0; i < n; i++)
+      for (int v = maxV; v >= val[i]; v--)
+          dp[v] = min(dp[v], dp[v - val[i]] + wt[i]);
+  ```
+
+  **Complexity:** $O(N \cdot \sum v_i)$, which is about $100 \times 10^5 = 10^7$.
+
+  > ⚠️ Use `long long` for the weights, and loop $v$ **downwards** so each item is used at most once.
 
   </details>
 - [An Easy LCS](https://vjudge.net/problem/lightoj-1110)
 - [Coin Change (II)](https://vjudge.net/problem/lightoj-1232)
 - [Candies](https://atcoder.jp/contests/dp/tasks/dp_m)
+  <details>
+  <summary>📝 Note</summary>
+
+  **Problem in one line:** Count the ways to give exactly $K$ candies to $N$ children, where child $i$ gets between $0$ and $a_i$ candies.
+
+  **State:** $dp[i][j]$ = number of ways to give $j$ candies using the first $i$ children.
+
+  **Transition:**
+
+  $$dp[i][j] = \sum_{t=0}^{\min(a_i,\, j)} dp[i-1][j-t]$$
+
+  This is a *range sum* over the previous row, so use a **prefix sum** to make each state $O(1)$:
+
+  $$dp[i][j] = P[j] - P[j - a_i - 1]$$
+
+  where $P[x] = \sum_{y \le x} dp[i-1][y]$.
+
+  | Version              | Time           |
+  |----------------------|----------------|
+  | Direct sum           | $O(N K^2)$     |
+  | With prefix sums     | $O(N K)$       |
+
+  Remember to take everything modulo $10^9 + 7$.
+
+  </details>
 - [Increasing Subsequence](https://cses.fi/problemset/task/1145)
 - [Removal Game](https://cses.fi/problemset/task/1097)
   <details>
   <summary>📝 Note</summary>
 
-  Write your note about the concept of this problem here.
+  **Key idea:** Both players play optimally, so instead of tracking two scores, track only the **score difference** (current player − opponent).
+
+  **State:** $dp[l][r]$ = the best difference the player to move can get from the subarray $a[l \ldots r]$.
+
+  **Transition:** the player takes either the left end or the right end, and then the roles swap (so the opponent's best difference is *subtracted*):
+
+  $$dp[l][r] = \max\bigl(a[l] - dp[l+1][r],\ a[r] - dp[l][r-1]\bigr)$$
+
+  **Base case:** $dp[i][i] = a[i]$.
+
+  **Answer:** Let $S$ be the total sum. Player 1's score $X$ satisfies
+
+  $$X - (S - X) = dp[0][n-1] \quad\Rightarrow\quad X = \frac{S + dp[0][n-1]}{2}$$
+
+  **Complexity:** $O(n^2)$ time and memory, with $n \le 5000$.
 
   </details>
 - [Two Sets II](https://cses.fi/problemset/task/1093)
 - [Slimes](https://atcoder.jp/contests/dp/tasks/dp_n)
 - [Array Walk](https://codeforces.com/contest/1389/problem/B)
-
 ## Dynamic Programming
 
 <details>
