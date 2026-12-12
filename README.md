@@ -144,6 +144,15 @@
   On the other hand, `total_move` does not need to be a DP state. It increases by 1 after every move, whether we move left or right. We only need it to check whether the total number of moves has exceeded `k`. It does not change our future choices independently of the other state variables.
 
   </details>
+- [Division Path](https://codeforces.com/contest/2295/problem/E)
+  <details>
+  <summary>📝 Note</summary>
+
+  **How can we get a sequence where $x_i \ge x_j$ and $y_i \ge y_j$?**
+
+  I mean: current `x` ≥ previous `x` and current `y` ≥ previous `y`.
+
+  </details>
 ## Dynamic Programming
 
 <details>
