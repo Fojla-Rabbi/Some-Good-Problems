@@ -154,6 +154,96 @@
 
   </details>
 - [Coin Combinations II](https://cses.fi/problemset/task/1636)
+  <details>
+  <summary>📝 Note</summary>
+
+  ### Code
+
+  ```cpp
+  #include<bits/stdc++.h>
+  using namespace std;
+  #define ll long long
+
+  const int X = 1e6 + 5, N = 105, m = 1e9 + 7;
+
+  int n;
+  int dp[N][X];
+  int c[N];
+
+  ll f(int i, int rem_sum) {
+      if(i == n + 1) {
+          if(rem_sum == 0) return 1;
+          else return 0;
+      }
+
+      if(dp[i][rem_sum] != -1) {
+          return dp[i][rem_sum];
+      }
+
+      ll ans1 = 0;
+      if(rem_sum >= c[i]) {
+          ans1 = f(i, rem_sum - c[i]);
+          ans1 %= m;
+      }
+
+      ll ans2 = f(i + 1, rem_sum);
+      ans2 %= m;
+
+      return dp[i][rem_sum] = (ans1 + ans2) % m;
+  }
+
+  void solve() {
+      ll x;
+      cin >> n >> x;
+
+      for(int i = 1; i <= n; i++) {
+          cin >> c[i];
+      }
+
+      memset(dp, -1, sizeof(dp));
+
+      ll ans = f(1, x);
+      cout << ans << '\n';
+  }
+
+  int main() {
+      ios_base::sync_with_stdio(false);
+      cin.tie(NULL);
+
+      int t = 1;
+      // cin >> t;
+
+      while(t--) {
+          solve();
+      }
+
+      return 0;
+  }
+  ```
+
+  ### Explanation
+
+  This **recursive solution is the most intuitive one**. However, it can give **TLE**, because the number of states is $10^2 \times 10^6$.
+
+  #### The idea behind it
+
+  Normally, in recursive DP, we do something like:
+
+  - **Take** the current element and go forward, or
+  - **Skip** the current element and go forward.
+
+  That helps us check the next $2^m$ combinations with that choice.
+
+  But in this problem we are **allowed to take the same coin more than once**. So we **won't go forward** after taking only one. Instead, we **call the same index again**, so that we can take it 2 times, then 3 times, then 4 times, and so on.
+
+  #### What happens at `f(i, rem_sum - c[i])`
+
+  When we first call `f(i, rem_sum - c[i])`, it gives **2 options**:
+
+  1. **Stay at the same index** `i` and take another coin of this type.
+  2. **Go forward** (`f(i + 1, ...)`) with exactly **1 coin of this type taken**, and then continue with the $2^m$ combinations for the remaining elements.
+
+  </details>
 
 
 ## Number Theory
