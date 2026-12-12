@@ -122,20 +122,26 @@
   <details>
   <summary>📝 Note</summary>
 
-  **Why do we need `total_left_move` as a DP state, while `total_move` is not necessary?**
+  **Why do we need `total_left_move` as a DP state, but not `total_move`?**
 
-  The reason is that `total_left_move` affects future possibilities, whereas `total_move` does not.
+  The reason is that `total_left_move` affects our future choices, while `total_move` does not.
 
-  Consider a situation where `z = 2` and `k = 5`. Suppose we reach index `i = 3` with `prev_move = 1` through two different paths.
+  Let's consider a simple example where `z = 2` and `k = 5`.
 
-  - **Path A:** We have used 0 left moves so far, so we can still use up to 2 left moves.
-  - **Path B:** We have already used 2 left moves, so we cannot move left anymore.
+  Suppose we reach index `i = 3` with `prev_move = 1` (meaning our last move was to the right) through two different paths.
 
-  Although both paths reach the same index with the same `prev_move`, their future possibilities are different. If we only use `dp[i][prev_move]`, we treat these two situations as identical. This can lead to an incorrect answer because the result calculated for Path B might be reused for Path A, even though Path A has more opportunities to move left.
+  - **Path A:** We have used 0 left moves so far. So, we can still use up to 2 left moves in the remaining steps.
+  - **Path B:** We have already used all 2 left moves. So, we cannot move left anymore and can only move right.
 
-  Therefore, `total_left_move` must be part of the DP state because it directly affects which moves are available in the future.
+  Although both paths reach the same index with the same `prev_move`, their future possibilities are different.
 
-  On the other hand, `total_move` does not need to be part of the DP state. It simply increases by one after every move, regardless of whether we move left or right. We only need it to check whether we have exceeded the maximum allowed number of moves `k`.
+  If we only use `dp[i][prev_move]`, the DP considers these two situations identical. Suppose Path B reaches this state first and its result is stored in `dp[3][1]`. Later, when Path A reaches the same state, the DP returns the previously calculated result without considering its remaining 2 left moves.
+
+  As a result, we lose the opportunity to explore potentially better answers.
+
+  That's why `total_left_move` must be included in the DP state. It helps distinguish situations where the number of remaining left moves is different.
+
+  On the other hand, `total_move` does not need to be a DP state. It increases by 1 after every move, whether we move left or right. We only need it to check whether the total number of moves has exceeded `k`. It does not change our future choices independently of the other state variables.
 
   </details>
 ## Dynamic Programming
