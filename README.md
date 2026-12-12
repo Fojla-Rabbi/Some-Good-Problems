@@ -59,7 +59,7 @@
 - [Division Path](https://codeforces.com/contest/2295/problem/E)
    <details>
   <summary>Note</summary>
-   How can we get a sequence where xi >= xj and yi >= yj ??
+   How can we get a sequence where ```math x_i >= x_j and y_i >= y_j ```??
   </details>
 
 </details>
