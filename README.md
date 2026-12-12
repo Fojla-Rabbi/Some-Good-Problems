@@ -60,6 +60,9 @@
    <details>
   <summary>Note</summary>
    How can we get a sequence where ```math x_i >= x_j and y_i >= y_j ```??
+     ```math
+    x_1+x_2+\cdots+x_k=n
+    ```
   </details>
 
 </details>
