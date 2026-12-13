@@ -185,7 +185,7 @@
       //     ans1 = f(i + 1, rem_sum - cnt * c[i]);
       //     ans1 %= m;
       // }
-      
+  
       if(rem_sum >= c[i]) {
           ans1 = f(i, rem_sum - c[i]);
           ans1 %= m;
@@ -248,6 +248,81 @@
   1. **Stay at the same index** `i` and take another coin of this type.
   2. **Go forward** (`f(i + 1, ...)`) with exactly **1 coin of this type taken**, and then continue with the $2^m$ combinations for the remaining elements.
 
+  ### Converting to iterative DP
+
+  As this recursive DP **won't pass**, we must convert it to **iterative DP**.
+
+  **What is the best way to implement an iterative DP?**
+
+  The best way is to **write the recursive DP first, then convert it** from that recursive one.
+
+  For example, look at the recursive solution above:
+
+  - For the current `i`, we need the answer for `i + 1`, so we must **process from the last**. So the loop goes `n + 1` → `1`.
+  - For the sum, we need the **same sum** or a **smaller sum** (`rem_sum - c[i]`), so we must process it **from small to large**.
+
+  That's it, we have converted the recursive one to iterative. And the **rest of the things remain exactly the same**: same base case, same recursive case!
+
+  See the implementation below.
+
+  ```cpp
+  #include<bits/stdc++.h>
+  using namespace std;
+  #define ll long long
+
+  const int X = 1e6 + 5, N = 105, m = 1e9 + 7;
+
+  int dp[N][X];
+  int c[N];
+
+  void solve() {
+      ll n, x;
+      cin >> n >> x;
+
+      for(int i = 1; i <= n; i++) {
+          cin >> c[i];
+      }
+
+      for(int i = n + 1; i >= 1; i--) {
+          for(int s = 0; s <= x; s++) {
+              int ans = 0;
+              if(i == n + 1) {
+                  if(s == 0) ans = 1;
+                  else ans = 0;
+              }
+              else {
+                  if(s >= c[i]) {
+                      ans = dp[i][s - c[i]];
+                      ans %= m;
+                  }
+
+                  ans += dp[i + 1][s];
+                  ans %= m;
+              }
+
+              dp[i][s] = ans;
+          }
+      }
+
+      cout << dp[1][x] << '\n';
+  }
+
+  int main() {
+      ios_base::sync_with_stdio(false);
+      cin.tie(NULL);
+
+      int t = 1;
+      // cin >> t;
+
+      while(t--) {
+          solve();
+      }
+
+      return 0;
+  }
+  ```
+
+  </details>
   </details>
 
 
