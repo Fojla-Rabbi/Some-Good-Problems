@@ -180,7 +180,12 @@
           return dp[i][rem_sum];
       }
 
-      ll ans1 = 0;
+      // ll ans1 = 0;
+      // for(int cnt = 1; cnt * c[i] <= rem_sum; cnt++) {
+      //     ans1 = f(i + 1, rem_sum - cnt * c[i]);
+      //     ans1 %= m;
+      // }
+      
       if(rem_sum >= c[i]) {
           ans1 = f(i, rem_sum - c[i]);
           ans1 %= m;
