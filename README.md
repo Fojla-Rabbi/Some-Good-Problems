@@ -414,6 +414,84 @@
 - [The 67th XOR Problem](https://codeforces.com/contest/2218/problem/E)
 - [Test Generator](https://codeforces.com/contest/2203/problem/C)
 - [XOR Problem](https://codeforces.com/contest/2271/problem/C)
+- [Learning Bitwise Operations](https://codeforces.com/contest/2301/problem/C)
+  <details>
+  <summary>📝 Note</summary>
+
+  This is a **classical divide and conquer problem**.
+
+  It may seem like the recursion will **increase exponentially**, but if you observe what is happening, you can easily see that there is **no chance of exponential increase**.
+
+  **Why?**
+
+  - Each time, **only one choice is made** here.
+  - We take $\min(choice_1,\ choice_2)$, but these two choices are **totally disjoint** (the numbers split into the `zero` group and the `one` group, and no number goes to both).
+
+  So, **there is no issue**.
+
+  See the code for better understanding.
+
+  ```cpp
+  #include<bits/stdc++.h>
+  using namespace std;
+  #define ll long long
+
+  int k;
+
+  ll f(vector<int> &v, int bit) {
+      if(bit < 0) return 0;
+
+      vector<int> zero, one;
+      for(int i = 0; i < v.size(); i++) {
+          if(v[i] >> bit & 1) {
+              one.push_back(v[i]);
+          }
+          else zero.push_back(v[i]);
+      }
+
+      if(one.size() >= k && zero.size() >= k) {
+          return min(f(one, bit - 1), f(zero, bit - 1));
+      }
+      if(one.size() >= k) {
+          return f(one, bit - 1);
+      }
+      if(zero.size() >= k) {
+          return f(zero, bit - 1);
+      }
+      else {
+          return (1LL << bit) + f(v, bit - 1);
+      }
+  }
+
+  void solve() {
+      int n;
+      cin >> n >> k;
+
+      vector<int> a(n);
+      for(int i = 0; i < n; i++) {
+          cin >> a[i];
+      }
+
+      ll ans = f(a, 21);
+      cout << ans << '\n';
+  }
+
+  int main() {
+      ios_base::sync_with_stdio(false);
+      cin.tie(NULL);
+
+      int t = 1;
+      cin >> t;
+
+      while(t--) {
+          solve();
+      }
+
+      return 0;
+  }
+  ```
+
+  </details>
 
 </details>
 
